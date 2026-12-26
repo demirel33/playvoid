@@ -1615,6 +1615,27 @@
     return null;
   }
 
+  // Strict language filter (keeps storefront catalogs clean and excludes Kurdish/Zazaki/Sorani tracks)
+  function isExcludedLanguageTrack(track, country) {
+    const metaText = `${track.trackName || ''} ${track.artistName || ''} ${track.collectionName || ''} ${track.primaryGenreName || ''}`;
+
+    // Sorani-specific Arabic-script letters (apply globally)
+    if (/[\u0695\u06B5\u06CE\u06C6\u06A4]/.test(metaText)) return true;
+
+    // Explicit Kurdish / Zazaki language & music terms (apply globally, Safari-safe)
+    const excludedTerms = /(^|[^\p{L}\p{N}])(kurdish|kurdî|kürdî|kürtçe|kurtce|kurdi|kurmancî|kurmanci|kurmanji|soranî|sorani|badinî|badini|zazakî|zazaki|zaza|dengbêj|dengbej|stran|stranên|stranen|govend|hewlêr|hewler|duhok|silêmanî|silemani|feqî|rojava|kurdistan|kürdistan|evîn|evînê|dilê|çavê|bêrî|welat|welatê|xerîb|xerîbê|şevê|jiyan|azadî)(?=$|[^\p{L}\p{N}])/iu;
+    if (excludedTerms.test(metaText)) return true;
+
+    // Additional script & orthography cleanup for Turkish storefront
+    if (country === 'tr') {
+      if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u0400-\u04FF]/.test(metaText)) return true;
+      if (/ê/iu.test(metaText)) return true;
+      if (/[îû]/iu.test(metaText) && /[qwx]/i.test(metaText)) return true;
+    }
+
+    return false;
+  }
+
   // ── FETCH TRACK ──
   async function fetchTrack({ depth = 1, keepContext = false } = {}) {
     let country, isHook = false, isExotic = false, forcedGenre = null;
@@ -1680,14 +1701,8 @@
       }
 
       if (!d.results || d.results.length === 0) throw new Error('No results — try again');
-      candidates = d.results.filter(t => t.previewUrl && t.previewUrl !== '');
+      candidates = d.results.filter(t => t.previewUrl && t.previewUrl !== '' && !isExcludedLanguageTrack(t, country));
       if (candidates.length === 0) throw new Error('No preview available — try again');
-
-      if (country === 'tr') {
-        const arabicScript = /[\u0600-\u06FF\u0750-\u077F]/;
-        const filtered = candidates.filter(t => !arabicScript.test(`${t.trackName} ${t.artistName}`));
-        if (filtered.length > 5) candidates = filtered;
-      }
 
       if (searchPoolCache.size >= 24) {
         const oldestKey = searchPoolCache.keys().next().value;
