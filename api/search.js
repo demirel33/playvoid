@@ -52,7 +52,7 @@ export default async function handler(req) {
         status: 200,
         headers: {
           ...CORS_HEADERS,
-          'Cache-Control': 'public, max-age=3600, stale-while-revalidate=600',
+          'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=600',
           'X-Detected-Country': detectedCountry,
         },
       });
@@ -100,7 +100,7 @@ export default async function handler(req) {
       status: 200,
       headers: {
         ...CORS_HEADERS,
-        'Cache-Control': 'public, max-age=300, stale-while-revalidate=60',
+        'Cache-Control': 'public, max-age=300, s-maxage=900, stale-while-revalidate=120',
         'X-Detected-Country': detectedCountry,
       },
     });

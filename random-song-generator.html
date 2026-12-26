@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Random Song Generator — Discover Undiscovered Music | PlayVoid</title>
+  <meta name="description" content="Use PlayVoid's free random song generator to listen to 30-second previews of unknown songs worldwide. Filter by mood, dig deeper into rare tracks, and share mystery links." />
+  <link rel="canonical" href="https://playvoid.live/random-song-generator" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playvoid.live/random-song-generator" />
+  <meta property="og:title" content="Free Random Song Generator — PlayVoid" />
+  <meta property="og:description" content="Play 30-second previews of random songs nobody has heard. No login, no algorithm bubble, instant discovery." />
+  <meta property="og:image" content="https://playvoid.live/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#080810" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080810'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%237c6cfc' stroke-width='4'/%3E%3Cpolygon points='27,22 45,32 27,42' fill='%2306d6a0'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does PlayVoid's random song generator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PlayVoid connects to the global Apple iTunes catalog to play instant 30-second audio previews. It starts with a familiar track in your language and lets you click Dig Deeper to descend into progressively rarer songs in the same vibe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is PlayVoid free and do I need an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. PlayVoid is completely free to use in your browser with no sign-up, no downloads, and no subscription required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I choose a mood or language for random songs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can filter random song discovery by mood (Mix, Slow, Party, Indie, Lo-Fi) and region (Smart, Local across 12 languages, or Global)."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080810; color: #f0eeff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; }
+    .container { max-width: 760px; margin: 0 auto; padding: 40px 22px 56px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 44px; }
+    .logo { font-size: 22px; font-weight: 800; color: #f0eeff; text-decoration: none; letter-spacing: -0.5px; }
+    .logo span { color: #a78bfa; }
+    nav a { color: #9d99bb; text-decoration: none; font-size: 13.5px; margin-left: 16px; }
+    nav a:hover { color: #f0eeff; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #a78bfa; font-weight: 600; margin-bottom: 12px; }
+    h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; line-height: 1.1; margin-bottom: 16px; letter-spacing: -1px; }
+    h2 { font-size: 21px; font-weight: 700; margin: 36px 0 12px; color: #f0eeff; }
+    p { font-size: 15.5px; color: #9d99bb; margin-bottom: 16px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 36px; }
+    .cta { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #7c6cfc, #5b4de0); color: #fff; padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 700; font-size: 15px; }
+    .cta-pill { display: inline-flex; align-items: center; gap: 6px; background: #14141f; border: 1px solid rgba(255,255,255,0.09); color: #f0eeff; padding: 11px 18px; border-radius: 100px; text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    .cta-pill:hover { border-color: #7c6cfc; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 20px 0 10px; }
+    .card { background: #0e0e1a; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 18px; }
+    .card h3 { font-size: 15px; color: #f0eeff; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; margin-bottom: 0; }
+    .faq { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 18px; margin-top: 18px; }
+    .faq h3 { font-size: 15.5px; color: #f0eeff; margin-bottom: 6px; }
+    footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 12px; color: rgba(255,255,255,0.28); text-align: center; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin-bottom: 12px; }
+    .footer-links a { color: #9d99bb; text-decoration: none; }
+    .footer-links a:hover { color: #f0eeff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="/">Play<span>Void</span></a>
+      <nav>
+        <a href="/">Open Player</a>
+        <a href="/forgotify-alternative">Forgotify Alternative</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </header>
+
+    <div class="eyebrow">Free Browser Music Discovery</div>
+    <h1>Random Song Generator for Music Nobody Has Heard</h1>
+    <p>Tired of hearing the same 40 tracks on algorithmic shuffle? PlayVoid is a fast, zero-login random song generator that streams 30-second previews from millions of songs worldwide — built to escape recommendation loops.</p>
+
+    <div class="cta-row">
+      <a class="cta" href="/?mode=random&amp;mood=all">▶ Launch Random Song Generator</a>
+      <a class="cta-pill" href="/?mood=chill">🌙 Slow / Chill</a>
+      <a class="cta-pill" href="/?mood=party">🔥 Party</a>
+      <a class="cta-pill" href="/?mood=indie">🎸 Indie</a>
+      <a class="cta-pill" href="/?mood=lofi">🎧 Lo-Fi</a>
+    </div>
+
+    <h2>Why PlayVoid Feels Different from Normal Shuffle</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🕳️ Dig Deeper Depth Ladder</h3>
+        <p>Like the vibe of a track? Tap <strong>Dig Deeper</strong> to stay in the same mood and genre while descending into progressively rarer, less-known songs.</p>
+      </div>
+      <div class="card">
+        <h3>🌍 Smart Global Rotation</h3>
+        <p>Start with a familiar hook in your own language, then explore hidden tracks across 12+ languages without repeating the same region back-to-back.</p>
+      </div>
+      <div class="card">
+        <h3>🎁 Mystery Track Links</h3>
+        <p>Found an incredible underground song? Send a Mystery Track link so a friend hears the exact preview with a single tap.</p>
+      </div>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <h3>How does the random song generator pick tracks?</h3>
+      <p>PlayVoid queries the global Apple iTunes catalog across curated language, mood, and genre seeds, slicing deeper into lower-ranked catalog results each time you tap Dig Deeper.</p>
+    </div>
+    <div class="faq">
+      <h3>Can I save and open full songs?</h3>
+      <p>Yes. Tap the heart icon to save songs locally in your browser, replay 30-second previews anytime, or open the full track directly in Apple Music or Spotify.</p>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="/">PlayVoid App</a>
+        <a href="/forgotify-alternative">Forgotify Alternative</a>
+        <a href="/discover/chill">Chill Discovery</a>
+        <a href="/discover/party">Party Roulette</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <p>PlayVoid uses 30-second preview clips provided by the Apple iTunes API. © 2026 PlayVoid.</p>
+    </footer>
+  </div>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PlayVoid — Discover Music Nobody Has Heard</title>
-  <meta name="description" content="PlayVoid is a free music discovery app that plays 30-second previews of unknown songs from around the world. Pick a mood, dig deeper into the void, and share mystery tracks." />
-  <meta name="keywords" content="music discovery, hidden gems, unknown songs, random music, random song generator, undiscovered artists, music exploration, mystery track" />
+  <title>PlayVoid — Random Song Generator &amp; Undiscovered Music Discovery</title>
+  <meta name="description" content="PlayVoid is a free random song generator that plays 30-second previews of undiscovered songs from around the world. Pick a mood, dig deeper into the void, and share mystery tracks." />
+  <meta name="keywords" content="random song generator, music discovery, forgotify alternative, songs with 0 listens, hidden gems, unknown songs, random music player, undiscovered artists" />
   <link rel="canonical" href="https://playvoid.live/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://playvoid.live/" />
-  <meta property="og:title" content="PlayVoid — Discover Music Nobody Has Heard" />
+  <meta property="og:title" content="PlayVoid — Random Song Generator &amp; Undiscovered Music" />
   <meta property="og:description" content="30-second previews of songs almost nobody has heard. Pick your mood, dig deeper into the void, or send a mystery track to a friend." />
   <meta property="og:image" content="https://playvoid.live/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PlayVoid — Discover Music Nobody Has Heard" />
+  <meta name="twitter:title" content="PlayVoid — Random Song Generator &amp; Undiscovered Music" />
   <meta name="twitter:description" content="30-second previews of hidden gems from around the world. No algorithms. Pure discovery." />
   <meta name="twitter:image" content="https://playvoid.live/og-image.png" />
   <meta name="theme-color" content="#080810" />
@@ -22,12 +22,29 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080810'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%237c6cfc' stroke-width='4'/%3E%3Cpolygon points='27,22 45,32 27,42' fill='%2306d6a0'/%3E%3C/svg%3E" />
+  <script>if(/[?&]track=\d{1,20}(?:&|$)/.test(location.search))document.documentElement.classList.add('is-mystery');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PlayVoid",
+    "url": "https://playvoid.live/",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "Web",
+    "description": "Free random song generator and undiscovered music discovery web app playing 30-second previews from around the world without recommendation algorithms.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="dns-prefetch" href="https://itunes.apple.com" />
   <link rel="preconnect" href="https://itunes.apple.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -217,15 +234,18 @@
       padding: 24px 20px 36px;
     }
 
-    /* ── IDLE & MYSTERY SCREENS ── */
+    /* ── IDLE & MYSTERY SCREENS (INSTANT FIRST-PAINT LCP) ── */
     #idle-screen, #mystery-screen {
       text-align: center;
-      display: none;
       flex-direction: column;
       align-items: center;
       gap: 0;
       max-width: 560px;
     }
+    #idle-screen { display: flex; }
+    #mystery-screen { display: none; }
+    html.is-mystery #idle-screen { display: none; }
+    html.is-mystery #mystery-screen { display: flex; }
     #idle-screen.visible, #mystery-screen.visible { display: flex; }
 
     .idle-eyebrow {
@@ -235,8 +255,6 @@
       text-transform: uppercase;
       color: var(--accent2);
       margin-bottom: 18px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.15s forwards;
     }
     .idle-title {
       font-family: 'Syne', sans-serif;
@@ -246,8 +264,6 @@
       letter-spacing: -2px;
       color: var(--text);
       margin-bottom: 22px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.25s forwards;
       contain: layout style;
     }
     .mystery-title {
@@ -258,8 +274,6 @@
       letter-spacing: -1.5px;
       color: var(--text);
       margin-bottom: 18px;
-      opacity: 0;
-      animation: fadeUp 0.5s ease 0.15s forwards;
     }
     .idle-title em, .mystery-title em {
       font-style: normal;
@@ -270,13 +284,11 @@
     }
     .idle-sub {
       font-size: 15.5px;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--text2);
       max-width: 400px;
       line-height: 1.6;
       margin-bottom: 36px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.35s forwards;
     }
     .mystery-orb {
       width: 82px;
@@ -316,8 +328,6 @@
       border: none;
       cursor: pointer;
       outline: none;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.45s forwards;
       min-height: 64px;
     }
     .btn-discover-inner {
@@ -372,15 +382,11 @@
       margin-top: 16px;
       font-size: 12px;
       color: var(--text3);
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.55s forwards;
     }
     .idle-stats {
       margin-top: 32px;
       display: flex;
       gap: 32px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.65s forwards;
     }
     .stat { text-align: center; }
     .stat-num {
@@ -935,8 +941,8 @@
       .idle-stats { gap: 22px; }
       .kbd-hint { display: none; }
 
-      /* GPU'yu rahatlatmak için mobilde ağır bulanıklığı kapat */
-      .blob { display: none !important; }
+      /* GPU'yu rahatlatmak için mobilde ağır bulanıklığı ve noise filtresini kapat */
+      .blob, body::before { display: none !important; }
 
       /* Kullanıcıyı bekletmemek için animasyon gecikmelerini sıfırla */
       .idle-eyebrow, .idle-title, .mystery-title, .idle-sub, .btn-discover, .idle-meta, .idle-stats {
@@ -1126,12 +1132,19 @@
     </main>
 
     <!-- Footer -->
-    <footer style="text-align:center;padding:16px 20px 24px;font-size:11px;color:rgba(255,255,255,0.22);line-height:1.6;">
+    <footer style="text-align:center;padding:16px 20px 24px;font-size:11px;color:rgba(255,255,255,0.22);line-height:1.8;">
+      <div style="margin-bottom:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;">
+        <a href="/random-song-generator" style="color:#9d99bb;text-decoration:none;">Random Song Generator</a>
+        <a href="/forgotify-alternative" style="color:#9d99bb;text-decoration:none;">Forgotify Alternative</a>
+        <a href="/discover/chill" style="color:#9d99bb;text-decoration:none;">Chill Music</a>
+        <a href="/discover/party" style="color:#9d99bb;text-decoration:none;">Party Roulette</a>
+      </div>
       <div style="margin-bottom:10px;">
-        <a href="/blog" style="color:#9d99bb;text-decoration:none;margin:0 10px;">Blog</a> |
-        <a href="/privacy" style="color:#9d99bb;text-decoration:none;margin:0 10px;">Privacy Policy</a> |
-        <a href="/terms" style="color:#9d99bb;text-decoration:none;margin:0 10px;">Terms of Service</a> |
-        <a href="/contact" style="color:#9d99bb;text-decoration:none;margin:0 10px;">Contact</a>
+        <a href="/blog" style="color:#9d99bb;text-decoration:none;margin:0 8px;">Blog</a> |
+        <a href="/about" style="color:#9d99bb;text-decoration:none;margin:0 8px;">About</a> |
+        <a href="/privacy" style="color:#9d99bb;text-decoration:none;margin:0 8px;">Privacy</a> |
+        <a href="/terms" style="color:#9d99bb;text-decoration:none;margin:0 8px;">Terms</a> |
+        <a href="/contact" style="color:#9d99bb;text-decoration:none;margin:0 8px;">Contact</a>
       </div>
       PlayVoid uses 30-second preview clips provided by the Apple iTunes API.<br />
       All music rights belong to their respective owners.
@@ -1739,6 +1752,7 @@
 
   // ── CLEAN URL WHEN LEAVING MYSTERY TRACK ──
   function clearMysteryUrl() {
+    document.documentElement.classList.remove('is-mystery');
     if (window.location.search.includes('track=')) {
       window.history.replaceState({}, '', '/');
     }
@@ -2348,18 +2362,39 @@
     }
   });
 
-  // ── INIT ──
-  window.addEventListener('load', () => {
+  // ── INIT (IMMEDIATE — NO WINDOW.LOAD BLOCKING FOR FAST LCP/TTI) ──
+  (function initApp() {
     document.body.classList.add('loaded');
     updateFab();
     document.getElementById('explore-count').textContent = exploreCount;
+
+    const params = new URLSearchParams(window.location.search);
+    const paramMode = (params.get('mode') || '').trim().toLowerCase();
+    const paramMood = (params.get('mood') || '').trim().toLowerCase();
+    const paramCountry = (params.get('country') || '').trim().toLowerCase();
+
+    if (['random', 'local', 'global'].includes(paramMode)) {
+      currentMode = paramMode;
+    }
+    if (['all', 'chill', 'party', 'indie', 'lofi'].includes(paramMood)) {
+      currentMood = paramMood;
+    }
+    if (paramCountry && countryData[paramCountry]) {
+      localCountry = paramCountry;
+    }
+
     setMode(currentMode, false);
     setMood(currentMood, false);
     highlightLocalChip(localCountry);
-    detectUserCountryViaEdge();
+
+    // Defer geo lookup slightly so initial paint/interaction stays completely unblocked
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => detectUserCountryViaEdge(), { timeout: 1500 });
+    } else {
+      setTimeout(() => detectUserCountryViaEdge(), 100);
+    }
 
     // Check Mystery Track deep link (?track=<id>)
-    const params = new URLSearchParams(window.location.search);
     const trackParam = (params.get('track') || '').trim();
     if (/^\d{1,20}$/.test(trackParam)) {
       pendingMysteryId = trackParam;
@@ -2369,7 +2404,7 @@
     } else {
       show('idle');
     }
-  });
+  })();
   </script>
 
   <!-- Vercel Analytics -->
