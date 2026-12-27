@@ -1239,7 +1239,7 @@
   function normalizeArtistKey(name) {
     return String(name || '')
       .toLowerCase()
-      .split(/\b(?:feat\.?|ft\.?|&|,|x)\b/i)[0]
+      .split(/\s+(?:feat\.?|ft\.?|&|x)\s+|,/i)[0]
       .replace(/[^a-z0-9ğüşıöç\p{L}]/giu, '')
       .trim();
   }
