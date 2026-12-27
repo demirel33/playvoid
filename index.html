@@ -1225,14 +1225,37 @@
   let exploreCount = parseInt(localStorage.getItem('pv_explore') || '0', 10);
   let likedSongs = JSON.parse(localStorage.getItem('pv_liked') || '[]');
   let playedIds = JSON.parse(sessionStorage.getItem('pv_played') || '[]');
+  let recentArtists = JSON.parse(sessionStorage.getItem('pv_artists') || '[]');
+  let recentSeeds = [];
   let sessionSongCount = 0;
   let lastPlayedCountry = null;
+  let lastLangFamily = null;
+  let recentCountries = [];
 
   let autoNextTimer = null;
-  let adRefreshCounter = 0;
-  let vignetteInjected = false;
   let prefetchedTrack = null;
   let prefetchKey = '';
+
+  function normalizeArtistKey(name) {
+    return String(name || '')
+      .toLowerCase()
+      .split(/\b(?:feat\.?|ft\.?|&|,|x)\b/i)[0]
+      .replace(/[^a-z0-9ğüşıöç\p{L}]/giu, '')
+      .trim();
+  }
+
+  function rememberTrack(item) {
+    playedIds.push(String(item.trackId));
+    if (playedIds.length > 80) playedIds.shift();
+    sessionStorage.setItem('pv_played', JSON.stringify(playedIds));
+
+    const artistKey = normalizeArtistKey(item.artistName);
+    if (artistKey) {
+      recentArtists.push(artistKey);
+      if (recentArtists.length > 20) recentArtists.shift();
+      sessionStorage.setItem('pv_artists', JSON.stringify(recentArtists));
+    }
+  }
 
   // ── SCREENS ──
   const screens = {
@@ -1271,15 +1294,15 @@
     return map[prefix] || 'us';
   }
 
-  // Country -> hook (familiar/popular) + deep (discovery) + mood-specific seeds
+  // Country -> multi-artist hook + deep + mood-specific seeds (never single-artist names!)
   const countryData = {
     tr: {
       label: '🇹🇷 Turkish',
-      hookSeeds: ['tarkan', 'sezen aksu', 'mabel matiz', 'duman', 'mor ve ötesi', 'yüzyüzeyken konuşuruz', 'semicenk', 'simge', 'emircan iğrek', 'dedublüman'],
-      deepSeeds: ['gece', 'yalnız', 'rüya', 'mevsim', 'yürek', 'sevda', 'deniz', 'dağ', 'yağmur', 'rüzgar', 'sessiz', 'karanlık', 'sabah', 'gölge', 'anılar', 'sonbahar'],
-      chillSeeds: ['türkçe akustik', 'slow türkçe', 'türkçe indie slow', 'akustik gitar türkçe', 'hüzünlü şarkılar', 'türkçe piyano', 'gece sakin türkçe'],
-      partySeeds: ['lvbel c5', 'blok3', 'sefo', 'uzi', 'motive', 'semicenk remix', 'mahmut orhan', 'burak yeter', 'türkçe rap', 'türkçe club remix', 'türkçe deep house', 'dj remix türkçe'],
-      indieSeeds: ['türkçe indie', 'türkçe alternatif rock', 'anadolu rock', 'bağımsız türkçe', 'türkçe shoegaze', 'türkçe psychedelic'],
+      hookSeeds: ['türkçe pop', 'türkçe pop 2024', 'türkçe pop 2025', 'türkçe rock', 'türkçe alternatif', 'türkçe akustik', 'istanbul', 'aşk', 'gece', 'hayat'],
+      deepSeeds: ['yalnız', 'rüya', 'mevsim', 'yürek', 'sevda', 'deniz', 'yağmur', 'rüzgar', 'sessiz', 'karanlık', 'sabah', 'gölge', 'anılar', 'sonbahar', 'uzak', 'boşluk'],
+      chillSeeds: ['türkçe akustik', 'slow türkçe', 'türkçe indie slow', 'akustik gitar türkçe', 'hüzünlü türkçe', 'türkçe piyano', 'gece sakin türkçe', 'türkçe akustik pop'],
+      partySeeds: ['türkçe rap', 'türkçe rap 2024', 'türkçe rap 2025', 'türkçe hip hop', 'türkçe trap', 'türkçe club remix', 'türkçe deep house', 'türkçe dans', 'dj remix türkçe', 'elektronik pop türkçe', 'türkçe pop remix', 'istanbul club'],
+      indieSeeds: ['türkçe indie', 'türkçe alternatif rock', 'anadolu rock', 'bağımsız türkçe', 'türkçe shoegaze', 'türkçe psychedelic', 'alternatif türkçe'],
       lofiSeeds: ['turkish lofi', 'istanbul lofi', 'saz lofi', 'chill beats', 'instrumental turkish'],
     },
     us: {
@@ -1493,95 +1516,125 @@
     } catch (e) { /* keep browser fallback */ }
   }
 
-  // ── SMART COUNTRY PICKER (HOOK WITH OWN LANGUAGE + NO CONSECUTIVE SAME LANGUAGE) ──
+  function pickUnusedSeed(pool) {
+    if (!pool || pool.length === 0) return 'music';
+    const fresh = pool.filter(s => !recentSeeds.includes(s.toLowerCase()));
+    const chosen = (fresh.length > 0 ? fresh : pool)[Math.floor(Math.random() * (fresh.length > 0 ? fresh.length : pool).length)];
+    recentSeeds.push(chosen.toLowerCase());
+    if (recentSeeds.length > 8) recentSeeds.shift();
+    return chosen;
+  }
+
+  // ── SMART COUNTRY PICKER (OWN-LANGUAGE HOOK + BALANCED LANGUAGE FAMILY ROTATION) ──
   function pickSmartCountry() {
     const home = countryData[detectedCountry] ? detectedCountry : 'us';
 
     // Track 1 of session: always start with user's own language/country hook!
     if (sessionSongCount === 0) {
-      return { country: home, isHook: true };
+      return { country: home, isHook: true, langFamily: 'home' };
     }
 
-    const majorPool = Object.keys(countryData).filter(c => c !== lastPlayedCountry);
+    const nonEnglishMajor = Object.keys(countryData).filter(c => c !== 'us' && c !== home && !recentCountries.includes(c));
+    const fallbackForeign = Object.keys(countryData).filter(c => c !== 'us' && c !== home && c !== lastPlayedCountry);
+    const exoticPool = globalCountries.filter(c => c !== home && c !== 'us' && !recentCountries.includes(c));
+
+    // Avoid repeating the same language family back-to-back (never 2 English in a row, never 2 same country in a row)
     const roll = Math.random();
-
-    // Never repeat lastPlayedCountry back-to-back in Smart mode
-    if (home !== lastPlayedCountry && roll < 0.35) {
-      return { country: home, isHook: false };
+    if (lastLangFamily !== 'home' && roll < 0.38) {
+      return { country: home, isHook: false, langFamily: 'home' };
     }
-    if (roll < 0.75 && majorPool.length > 0) {
-      return { country: majorPool[Math.floor(Math.random() * majorPool.length)], isHook: false };
+    if (home !== 'us' && lastLangFamily !== 'english' && roll < 0.62) {
+      return { country: 'us', isHook: false, langFamily: 'english' };
     }
-    const exoticPool = globalCountries.filter(c => c !== lastPlayedCountry);
+    if (roll < 0.85) {
+      const pool = nonEnglishMajor.length > 0 ? nonEnglishMajor : fallbackForeign;
+      const picked = pool[Math.floor(Math.random() * pool.length)] || home;
+      return { country: picked, isHook: false, langFamily: 'foreign' };
+    }
+    const pickedExotic = exoticPool[Math.floor(Math.random() * exoticPool.length)] || 'jp';
     return {
-      country: exoticPool[Math.floor(Math.random() * exoticPool.length)] || 'us',
+      country: pickedExotic,
       isHook: false,
       isExotic: true,
+      langFamily: 'foreign',
     };
   }
 
   function pickSeedFor(country, mood, depth, isHook, forcedGenre) {
     const cData = countryData[country];
 
-    // When Digging Deeper with a known genre from current track, blend genre with deep seed!
+    // When Digging Deeper with a known genre from current track, blend genre with fresh deep seed
     if (depth >= 2 && forcedGenre && mood === 'all') {
       const deepWords = cData ? cData.deepSeeds : ['night', 'echo', 'dream', 'rain', 'shadow', 'drift'];
-      const w = deepWords[Math.floor(Math.random() * deepWords.length)];
-      // Clean overly broad genre names
+      const w = pickUnusedSeed(deepWords);
       const cleanGenre = forcedGenre.replace(/\/.*/, '').trim();
+      if (country === 'tr') {
+        return depth >= 3 ? `türkçe ${w}` : `${cleanGenre} ${w}`;
+      }
       return depth >= 3 ? `${cleanGenre} ${w}` : `${cleanGenre}`;
     }
 
     if (mood !== 'all') {
       if (cData) {
         const key = `${mood}Seeds`;
-        const pool = cData[key] || cData.deepSeeds;
-        return pool[Math.floor(Math.random() * pool.length)];
+        return pickUnusedSeed(cData[key] || cData.deepSeeds);
       }
-      const gPool = globalMoodSeeds[mood] || globalMoodSeeds.all;
-      return gPool[Math.floor(Math.random() * gPool.length)];
+      return pickUnusedSeed(globalMoodSeeds[mood] || globalMoodSeeds.all);
     }
 
     // Mood === 'all'
     if (cData) {
       const pool = (isHook || depth === 1) ? cData.hookSeeds : cData.deepSeeds;
-      return pool[Math.floor(Math.random() * pool.length)];
+      return pickUnusedSeed(pool);
     }
-    const gPool = globalMoodSeeds.all;
-    return gPool[Math.floor(Math.random() * gPool.length)];
+    return pickUnusedSeed(globalMoodSeeds.all);
   }
 
-  // Slice candidates by popularity rank (iTunes returns most popular first!)
+  // Deduplicate candidates so no single artist dominates a result pool (max 1 track per artist)
+  function diversifyByArtist(candidates, excludeRecent = true) {
+    const seen = new Set();
+    const out = [];
+    for (const item of candidates) {
+      const key = normalizeArtistKey(item.artistName);
+      if (!key) continue;
+      if (excludeRecent && recentArtists.includes(key)) continue;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item);
+    }
+    return out;
+  }
+
+  // Slice artist-diverse candidates by popularity rank (iTunes returns most popular first!)
   function pickByDepth(candidates, depth, isHook) {
-    const n = candidates.length;
-    if (n <= 5) return candidates[Math.floor(Math.random() * n)];
+    let diverse = diversifyByArtist(candidates, true);
+    if (diverse.length === 0) diverse = diversifyByArtist(candidates, false);
+    const pool = diverse.length > 0 ? diverse : candidates;
+
+    const n = pool.length;
+    if (n <= 4) return pool[Math.floor(Math.random() * n)];
 
     let startFrac, endFrac;
     if (isHook && depth === 1) {
-      // Familiar / popular hook from top 25%
       startFrac = 0.0;
-      endFrac = 0.28;
+      endFrac = 0.30;
     } else if (depth === 1) {
-      // Balanced mix (15% - 60%)
-      startFrac = 0.15;
+      startFrac = 0.12;
       endFrac = 0.60;
     } else if (depth === 2) {
-      // Twilight (40% - 75%)
-      startFrac = 0.40;
-      endFrac = 0.78;
+      startFrac = 0.35;
+      endFrac = 0.75;
     } else if (depth === 3) {
-      // Rare Zone (65% - 92%)
-      startFrac = 0.65;
-      endFrac = 0.94;
+      startFrac = 0.60;
+      endFrac = 0.92;
     } else {
-      // Deep Void / Abyss (bottom 22% least popular!)
-      startFrac = 0.78;
+      startFrac = 0.75;
       endFrac = 1.0;
     }
 
     const startIdx = Math.min(n - 1, Math.floor(n * startFrac));
     const endIdx = Math.max(startIdx + 1, Math.min(n, Math.ceil(n * endFrac)));
-    const slice = candidates.slice(startIdx, endIdx);
+    const slice = pool.slice(startIdx, endIdx);
     return slice[Math.floor(Math.random() * slice.length)];
   }
 
@@ -1596,6 +1649,7 @@
       external_urls: { apple: item.trackViewUrl || '#' },
       genre: item.primaryGenreName || 'Music',
       country: meta.country || 'us',
+      langFamily: meta.langFamily || 'other',
       isHook: !!meta.isHook,
       isExotic: !!meta.isExotic,
       isMystery: !!meta.isMystery,
@@ -1605,9 +1659,11 @@
 
   const searchPoolCache = new Map();
 
-  function pickFallbackFromCache(depth, isHook) {
-    for (const entry of searchPoolCache.values()) {
-      const fresh = entry.candidates.filter(t => !playedIds.includes(String(t.trackId)));
+  function pickFallbackFromCache(depth, isHook, preferredCountry) {
+    const entries = [...searchPoolCache.values()];
+    entries.sort((a, b) => (a.meta.country === preferredCountry ? -1 : b.meta.country === preferredCountry ? 1 : 0));
+    for (const entry of entries) {
+      const fresh = entry.candidates.filter(t => !playedIds.includes(String(t.trackId)) && !recentArtists.includes(normalizeArtistKey(t.artistName)));
       if (fresh.length > 0) {
         return { item: pickByDepth(fresh, depth, isHook), meta: entry.meta };
       }
@@ -1638,37 +1694,45 @@
 
   // ── FETCH TRACK ──
   async function fetchTrack({ depth = 1, keepContext = false } = {}) {
-    let country, isHook = false, isExotic = false, forcedGenre = null;
+    let country, isHook = false, isExotic = false, forcedGenre = null, langFamily = 'other';
     const mood = keepContext && depthContext ? depthContext.mood : currentMood;
 
     if (keepContext && depthContext) {
       country = depthContext.country;
       forcedGenre = depthContext.genre;
       isExotic = !!depthContext.isExotic;
+      langFamily = depthContext.langFamily || 'other';
     } else if (currentMode === 'local') {
       country = localCountry || detectedCountry || 'us';
       isHook = sessionSongCount === 0 && depth === 1;
+      langFamily = 'home';
     } else if (currentMode === 'global') {
-      const pool = globalCountries.filter(c => c !== lastPlayedCountry);
-      country = pool[Math.floor(Math.random() * pool.length)] || 'jp';
+      const pool = globalCountries.filter(c => !recentCountries.includes(c));
+      const fallbackPool = globalCountries.filter(c => c !== lastPlayedCountry);
+      const usePool = pool.length > 0 ? pool : fallbackPool;
+      country = usePool[Math.floor(Math.random() * usePool.length)] || 'jp';
       isExotic = true;
+      langFamily = 'foreign';
     } else {
       const picked = pickSmartCountry();
       country = picked.country;
       isHook = picked.isHook;
       isExotic = !!picked.isExotic;
+      langFamily = picked.langFamily;
     }
 
-    // Fast path: when Digging Deeper and we already have a large pool for this context, slice deeper instantly!
-    if (keepContext && depthContext && depthContext.poolKey && searchPoolCache.has(depthContext.poolKey)) {
+    // Fast path for Dig Deeper: only reuse cache if it has >= 6 DIFFERENT unseen artists (never repeat same artist!)
+    // On Depth 2 right after a Depth 1 hook, always fetch a fresh deep/genre seed so we break out of hook pools.
+    if (keepContext && depth >= 3 && depthContext && depthContext.poolKey && searchPoolCache.has(depthContext.poolKey)) {
       const cached = searchPoolCache.get(depthContext.poolKey);
-      const freshCached = cached.candidates.filter(t => !playedIds.includes(String(t.trackId)));
-      if (freshCached.length >= 12) {
-        const item = pickByDepth(freshCached, depth, false);
-        playedIds.push(String(item.trackId));
-        if (playedIds.length > 60) playedIds.shift();
-        sessionStorage.setItem('pv_played', JSON.stringify(playedIds));
-        const track = normalizeItunesItem(item, { country, isHook: false, isExotic, depth });
+      const freshDiverse = diversifyByArtist(
+        cached.candidates.filter(t => !playedIds.includes(String(t.trackId))),
+        true
+      );
+      if (freshDiverse.length >= 6) {
+        const item = pickByDepth(freshDiverse, depth, false);
+        rememberTrack(item);
+        const track = normalizeItunesItem(item, { country, langFamily, isHook: false, isExotic, depth });
         return { track, depth, mood, poolKey: depthContext.poolKey };
       }
     }
@@ -1689,11 +1753,9 @@
         d = await r.json();
       } catch (e) {
         // Graceful fallback to cached pool if iTunes temporarily rate-limits
-        const fb = pickFallbackFromCache(depth, isHook);
+        const fb = pickFallbackFromCache(depth, isHook, country);
         if (fb) {
-          playedIds.push(String(fb.item.trackId));
-          if (playedIds.length > 60) playedIds.shift();
-          sessionStorage.setItem('pv_played', JSON.stringify(playedIds));
+          rememberTrack(fb.item);
           const track = normalizeItunesItem(fb.item, { ...fb.meta, depth });
           return { track, depth, mood, poolKey: '' };
         }
@@ -1710,22 +1772,21 @@
       }
       searchPoolCache.set(cacheKey, {
         candidates,
-        meta: { country, isHook: false, isExotic },
+        meta: { country, langFamily, isHook: false, isExotic },
       });
     }
 
-    // Filter out recently played songs
-    const fresh = candidates.filter(t => !playedIds.includes(String(t.trackId)));
-    const poolToUse = fresh.length > 0 ? fresh : candidates;
+    // Filter out recently played songs & recently played artists
+    const freshByTrackAndArtist = candidates.filter(
+      t => !playedIds.includes(String(t.trackId)) && !recentArtists.includes(normalizeArtistKey(t.artistName))
+    );
+    const freshByTrack = candidates.filter(t => !playedIds.includes(String(t.trackId)));
+    const poolToUse = freshByTrackAndArtist.length > 0 ? freshByTrackAndArtist : (freshByTrack.length > 0 ? freshByTrack : candidates);
 
     const item = pickByDepth(poolToUse, depth, isHook);
+    rememberTrack(item);
 
-    // Save to played history (last 60)
-    playedIds.push(String(item.trackId));
-    if (playedIds.length > 60) playedIds.shift();
-    sessionStorage.setItem('pv_played', JSON.stringify(playedIds));
-
-    const track = normalizeItunesItem(item, { country, isHook, isExotic, depth });
+    const track = normalizeItunesItem(item, { country, langFamily, isHook, isExotic, depth });
     return { track, depth, mood, poolKey: cacheKey };
   }
 
@@ -1738,32 +1799,8 @@
     if (!match) {
       throw new Error('This mystery song is unavailable or has no 30-second preview.');
     }
-    return normalizeItunesItem(match, { country: detectedCountry, isMystery: true, depth: 1 });
+    return normalizeItunesItem(match, { country: detectedCountry, langFamily: 'home', isMystery: true, depth: 1 });
   }
-
-  // ── DELAYED MONETAG VIGNETTE (FIRST 3 SONGS AD-FREE, INJECT ON 4TH SONG) ──
-  function maybeInjectDelayedVignette() {
-    adRefreshCounter++;
-    if (adRefreshCounter === 4 && !vignetteInjected) {
-      vignetteInjected = true;
-      try {
-        const s = document.createElement('script');
-        s.dataset.zone = '12419584';
-        s.src = 'https://n6wxm.com/vignette.min.js';
-        s.async = true;
-        document.body.appendChild(s);
-      } catch (e) { /* non-blocking */ }
-    }
-  }
-
-  // AdSense refresh kept passive per specification
-  /*
-  function refreshAd() {
-    const container = document.getElementById('ad-container');
-    if (!container || !window.adsbygoogle) return;
-    ...
-  }
-  */
 
   // ── CLEAN URL WHEN LEAVING MYSTERY TRACK ──
   function clearMysteryUrl() {
@@ -1822,14 +1859,13 @@
       }
       result.track.poolKey = result.poolKey || '';
       presentTrack(result.track, result.mood, 'discover');
-      maybeInjectDelayedVignette();
       setTimeout(() => prefetchNext(), 3500);
     } catch (e) {
       showError(e.message || 'Something went wrong. Try again.', false);
     }
   }
 
-  // ── DIG DEEPER (SAME GENRE/MOOD, INCREASING DEPTH / LOWER POPULARITY) ──
+  // ── DIG DEEPER (SAME GENRE/MOOD, DIFFERENT ARTISTS, INCREASING DEPTH) ──
   async function digDeeper() {
     cancelAutoNext();
     clearMysteryUrl();
@@ -1842,6 +1878,7 @@
       depthContext = {
         genre: currentTrack.genre,
         country: currentTrack.country || detectedCountry || 'us',
+        langFamily: currentTrack.langFamily || 'other',
         mood: currentMood,
         isExotic: currentTrack.isExotic,
         poolKey: currentTrack.poolKey || '',
@@ -1857,15 +1894,14 @@
     try {
       const result = await fetchTrack({ depth: currentDepth, keepContext: true });
       result.track.poolKey = result.poolKey || depthContext.poolKey || '';
+      depthContext.poolKey = result.track.poolKey;
       presentTrack(result.track, result.mood, 'dig_deeper');
-      maybeInjectDelayedVignette();
     } catch (e) {
       // Graceful fallback to fresh discovery if niche seed had no preview
       try {
         const fallback = await fetchTrack({ depth: currentDepth, keepContext: false });
         fallback.track.poolKey = fallback.poolKey || '';
         presentTrack(fallback.track, fallback.mood, 'dig_deeper');
-        maybeInjectDelayedVignette();
       } catch (e2) {
         showError(e2.message || 'The void went quiet. Try again.', false);
       }
@@ -1891,7 +1927,6 @@
         isExotic: false,
       };
       presentTrack(track, currentMood, 'mystery_play');
-      // Do not count mystery reveal as ad trigger #4; first 3 songs stay clean
     } catch (e) {
       showError(e.message || 'This mystery track could not be loaded.', true);
     }
@@ -1907,6 +1942,11 @@
   function presentTrack(track, mood, sourceEvent) {
     currentTrack = track;
     lastPlayedCountry = track.country;
+    lastLangFamily = track.langFamily || lastLangFamily;
+    if (track.country) {
+      recentCountries.push(track.country);
+      if (recentCountries.length > 3) recentCountries.shift();
+    }
     sessionSongCount++;
 
     renderPlayer(track, mood);
