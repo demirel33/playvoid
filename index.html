@@ -1517,9 +1517,10 @@
   }
 
   function pickUnusedSeed(pool) {
-    if (!pool || pool.length === 0) return 'music';
-    const fresh = pool.filter(s => !recentSeeds.includes(s.toLowerCase()));
-    const chosen = (fresh.length > 0 ? fresh : pool)[Math.floor(Math.random() * (fresh.length > 0 ? fresh.length : pool).length)];
+    if (!Array.isArray(pool) || pool.length === 0) return 'music';
+    const fresh = pool.filter(s => typeof s === 'string' && !recentSeeds.includes(s.toLowerCase()));
+    const list = fresh.length > 0 ? fresh : pool;
+    const chosen = String(list[Math.floor(Math.random() * list.length)] || 'music');
     recentSeeds.push(chosen.toLowerCase());
     if (recentSeeds.length > 8) recentSeeds.shift();
     return chosen;
