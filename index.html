@@ -6,17 +6,17 @@
   <title>PlayVoid — Random Song Generator &amp; Undiscovered Music Discovery</title>
   <meta name="description" content="PlayVoid is a free random song generator that plays 30-second previews of undiscovered songs from around the world. Pick a mood, dig deeper into the void, and share mystery tracks." />
   <meta name="keywords" content="random song generator, music discovery, forgotify alternative, songs with 0 listens, hidden gems, unknown songs, random music player, undiscovered artists" />
-  <link rel="canonical" href="https://playvoid.live/" />
+  <link rel="canonical" href="https://www.playvoid.live/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://playvoid.live/" />
+  <meta property="og:url" content="https://www.playvoid.live/" />
   <meta property="og:title" content="PlayVoid — Random Song Generator &amp; Undiscovered Music" />
   <meta property="og:description" content="30-second previews of songs almost nobody has heard. Pick your mood, dig deeper into the void, or send a mystery track to a friend." />
-  <meta property="og:image" content="https://playvoid.live/og-image.png" />
+  <meta property="og:image" content="https://www.playvoid.live/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PlayVoid — Random Song Generator &amp; Undiscovered Music" />
   <meta name="twitter:description" content="30-second previews of hidden gems from around the world. No algorithms. Pure discovery." />
-  <meta name="twitter:image" content="https://playvoid.live/og-image.png" />
+  <meta name="twitter:image" content="https://www.playvoid.live/og-image.png" />
   <meta name="theme-color" content="#080810" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -28,7 +28,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "PlayVoid",
-    "url": "https://playvoid.live/",
+    "url": "https://www.playvoid.live/",
     "applicationCategory": "MusicApplication",
     "operatingSystem": "Web",
     "description": "Free random song generator and undiscovered music discovery web app playing 30-second previews from around the world without recommendation algorithms.",
@@ -2103,7 +2103,7 @@
   // ── SHARE MYSTERY TRACK ──
   async function shareMysteryTrack() {
     if (!currentTrack) return;
-    const shareUrl = `https://playvoid.live/?track=${encodeURIComponent(currentTrack.id)}`;
+    const shareUrl = `https://www.playvoid.live/?track=${encodeURIComponent(currentTrack.id)}`;
     const shareText = 'I sent you a song nobody has heard 🎧';
 
     trackEvent('song_share', {
