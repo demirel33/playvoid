@@ -1,0 +1,2 @@
+# Exclude local marketing workspace and video renders from Vercel production deploy
+marketing/

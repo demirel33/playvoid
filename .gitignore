@@ -1,0 +1,11 @@
+# Dependencies & video render outputs
+node_modules/
+marketing/video-engine/node_modules/
+marketing/video-engine/out/
+marketing/video-engine/.remotion/
+marketing/video-engine/public/tracks/
+*.mp4
+*.mov
+.DS_Store
+.env
+.env.local
