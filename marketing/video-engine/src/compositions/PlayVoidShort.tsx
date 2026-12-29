@@ -283,7 +283,7 @@ export const PlayVoidShort: React.FC<EpisodeProps> = (props) => {
               boxShadow: '0 8px 28px rgba(0,0,0,0.45)',
             }}
           >
-            {props.eyebrow} · {props.hookAccent}
+            {props.eyebrow} · {props.countryLabel}
           </div>
 
           <PlayerCard
@@ -312,13 +312,16 @@ export const PlayVoidShort: React.FC<EpisodeProps> = (props) => {
               <div
                 style={{
                   flex: 1,
-                  padding: '22px 20px',
+                  padding: '24px 18px',
                   borderRadius: 24,
-                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  whiteSpace: 'nowrap',
                   background: 'rgba(6, 214, 160, 0.18)',
                   border: `2px solid ${COLORS.accent3}`,
                   fontFamily: syneFont,
-                  fontSize: 28,
+                  fontSize: 24,
                   fontWeight: 800,
                   color: COLORS.accent3,
                 }}
@@ -328,13 +331,16 @@ export const PlayVoidShort: React.FC<EpisodeProps> = (props) => {
               <div
                 style={{
                   flex: 1,
-                  padding: '22px 20px',
+                  padding: '24px 18px',
                   borderRadius: 24,
-                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  whiteSpace: 'nowrap',
                   background: 'rgba(233, 30, 140, 0.18)',
                   border: `2px solid ${COLORS.partyPink}`,
                   fontFamily: syneFont,
-                  fontSize: 28,
+                  fontSize: 24,
                   fontWeight: 800,
                   color: '#ff80c4',
                 }}

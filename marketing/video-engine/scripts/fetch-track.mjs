@@ -71,18 +71,27 @@ async function pickTrack(episode, opts = {}) {
   const seedPool = opts.term
     ? [opts.term]
     : [...(COUNTRY_SEEDS[country] || []), ...(MOOD_SEEDS[episode.mood] || MOOD_SEEDS.mix)];
-  const term = seedPool[Math.floor(Math.random() * seedPool.length)];
-  const searchUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(
-    term
-  )}&media=music&entity=song&limit=100&country=${country === 'gb' ? 'gb' : country}`;
+  const shuffled = [...seedPool].sort(() => Math.random() - 0.5);
+  const countriesToTry = country === 'us' ? ['us'] : [country, 'us'];
 
-  const res = await fetch(searchUrl);
-  if (!res.ok) throw new Error(`iTunes API HTTP ${res.status}`);
-  const data = await res.json();
-  const valid = (data.results || []).filter(
-    (t) => t.previewUrl && t.artworkUrl100 && t.trackName && t.artistName
-  );
-  if (valid.length === 0) throw new Error(`No playable tracks returned for "${term}" (${country})`);
+  let valid = [];
+  for (const store of countriesToTry) {
+    for (const term of shuffled) {
+      const searchUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(
+        term
+      )}&media=music&entity=song&limit=100&country=${store}`;
+      const res = await fetch(searchUrl);
+      if (!res.ok) continue;
+      const data = await res.json();
+      valid = (data.results || []).filter(
+        (t) => t.previewUrl && t.artworkUrl100 && t.trackName && t.artistName
+      );
+      if (valid.length > 0) break;
+    }
+    if (valid.length > 0) break;
+  }
+
+  if (valid.length === 0) throw new Error(`No playable tracks returned for ${episode.id} (${country})`);
 
   // Depth 4-5 picks from the deeper tail of iTunes results (rarer / less mainstream)
   const depth = episode.depth || 4;
