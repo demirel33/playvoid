@@ -191,7 +191,7 @@
     .mode-btn:hover, .mood-btn:hover { border-color: var(--accent); color: var(--text); }
     .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .mode-btn.active-green { background: #1D9E75; border-color: #1D9E75; color: #fff; }
-    .mode-btn.active-amber { background: #F59E0B; border-color: #F59E0B; color: #080810; font-weight: 600; }
+    .mode-btn.active-amber { background: linear-gradient(135deg, #6d5dfc 0%, #0b9d7b 100%); border-color: rgba(6,214,160,0.65); color: #fff; font-weight: 600; box-shadow: 0 0 18px rgba(124,108,252,0.28); }
 
     .mood-btn.active-mix   { background: rgba(124,108,252,0.22); border-color: var(--accent2); color: var(--text); }
     .mood-btn.active-chill { background: rgba(59,139,212,0.22); border-color: #60a5fa; color: #bfdbfe; }
@@ -493,6 +493,7 @@
     .badge-exotic     { background: rgba(245,158,11,0.2); color: #fbbf24; border-color: rgba(245,158,11,0.4); }
     .badge-party      { background: linear-gradient(135deg,rgba(233,30,140,0.32),rgba(245,158,11,0.28)); color: #f9a8d4; border-color: rgba(233,30,140,0.5); }
     .badge-mystery    { background: linear-gradient(135deg,rgba(124,108,252,0.35),rgba(6,214,160,0.28)); color: #fff; border-color: rgba(6,214,160,0.55); }
+    .badge-country    { background: rgba(12,12,26,0.78); color: #fff; border-color: rgba(6,214,160,0.5); letter-spacing: 0.04em; text-transform: none; font-size: 12px; padding: 5px 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
 
     .depth-strip {
       position: absolute;
@@ -715,8 +716,44 @@
     }
     .btn-card-export:hover { background: rgba(6,214,160,0.12); color: var(--accent3); border-color: rgba(6,214,160,0.35); }
 
-    .explore-count {
+    .btn-discover-again.roulette-cta {
+      background: linear-gradient(135deg, rgba(124,108,252,0.2), rgba(6,214,160,0.16));
+      border-color: rgba(6,214,160,0.45);
+      color: #f0eeff;
+    }
+    .btn-discover-again.roulette-cta:hover {
+      background: linear-gradient(135deg, rgba(124,108,252,0.32), rgba(6,214,160,0.24));
+      border-color: var(--accent3);
+    }
+    .passport-strip {
+      display: none;
       margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 18, 34, 0.85);
+      border: 1px solid rgba(124,108,252,0.32);
+      font-size: 12px;
+      color: var(--text2);
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .passport-strip.visible { display: inline-flex; }
+    .passport-count {
+      color: var(--accent3);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .passport-flags {
+      letter-spacing: 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .explore-count {
+      margin-top: 10px;
       font-size: 12px;
       color: var(--text3);
       text-align: center;
@@ -730,14 +767,27 @@
       text-align: center;
     }
 
-    /* ── LOADING STATE ── */
+    .idle-eyebrow.roulette-eyebrow {
+      color: var(--accent3);
+      font-weight: 600;
+    }
+
+    /* ── LOADING STATE & COUNTRY ROULETTE STAGE ── */
     #loading-screen {
       display: none;
       flex-direction: column;
       align-items: center;
       gap: 18px;
+      width: 100%;
+      max-width: 420px;
     }
     #loading-screen.visible { display: flex; }
+    .loader-default {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
     .loader-ring {
       width: 60px;
       height: 60px;
@@ -750,6 +800,113 @@
       font-size: 14px;
       color: var(--text3);
       letter-spacing: 0.05em;
+    }
+
+    #roulette-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      text-align: center;
+      gap: 14px;
+    }
+    #roulette-stage.active { display: flex; }
+    .roulette-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent3);
+    }
+    .roulette-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 6vw, 30px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .roulette-heading em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .roulette-card {
+      width: min(340px, 92vw);
+      background: rgba(16, 16, 30, 0.94);
+      border: 1.5px solid rgba(124, 108, 252, 0.78);
+      border-radius: 22px;
+      padding: 20px 22px 24px;
+      box-shadow: 0 0 38px rgba(124, 108, 252, 0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .roulette-card.locked {
+      border-color: var(--accent3);
+      box-shadow: 0 0 44px rgba(6, 214, 160, 0.36), inset 0 1px 0 rgba(6,214,160,0.2);
+      transform: scale(1.03);
+    }
+    .roulette-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .roulette-card.locked .roulette-status {
+      color: var(--accent3);
+    }
+    .roulette-window {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .roulette-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      will-change: transform, opacity;
+    }
+    .roulette-flag {
+      font-size: 32px;
+      line-height: 1;
+    }
+    .roulette-country {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 6.5vw, 31px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+    @keyframes slotTick {
+      0%   { opacity: 0.35; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .roulette-slot.tick {
+      animation: slotTick 0.09s ease-out forwards;
+    }
+    @keyframes slotLock {
+      0%   { transform: scale(0.92); opacity: 0.7; }
+      65%  { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .roulette-slot.lock {
+      animation: slotLock 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .roulette-sub {
+      font-size: 12px;
+      color: var(--text3);
+      min-height: 18px;
     }
 
     /* ── ERROR STATE ── */
@@ -976,7 +1133,7 @@
       <div class="mode-bar" id="mode-bar">
         <button class="mode-btn active" id="mode-random" onclick="setMode('random', true)">🎲 Smart</button>
         <button class="mode-btn" id="mode-local" onclick="setMode('local', true)">🏠 Local</button>
-        <button class="mode-btn" id="mode-global" onclick="setMode('global', true)">🌍 Global</button>
+        <button class="mode-btn" id="mode-global" onclick="setMode('global', true)">🌍 Roulette</button>
       </div>
 
       <div class="mood-bar" id="mood-bar">
@@ -1006,13 +1163,13 @@
     <main>
       <!-- IDLE SCREEN -->
       <div id="idle-screen">
-        <p class="idle-eyebrow">Hidden gems. Unknown artists.</p>
-        <h1 class="idle-title">Hear what<br/>the world <em>missed.</em></h1>
-        <p class="idle-sub">30-second previews of songs almost nobody has played. Start familiar, then dig deeper into the void.</p>
+        <p class="idle-eyebrow" id="idle-eyebrow">Hidden gems. Unknown artists.</p>
+        <h1 class="idle-title" id="idle-title">Hear what<br/>the world <em>missed.</em></h1>
+        <p class="idle-sub" id="idle-sub">30-second previews of songs almost nobody has played. Start familiar, then dig deeper into the void.</p>
         <button class="btn-discover" id="btn-start">
           <div class="btn-discover-inner">
             <svg class="btn-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            Discover a Song
+            <span id="btn-start-label">Discover a Song</span>
           </div>
           <div class="btn-glow"></div>
         </button>
@@ -1020,7 +1177,7 @@
         <div class="idle-stats">
           <div class="stat"><div class="stat-num">30s</div><div class="stat-label">Preview</div></div>
           <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Songs</div></div>
-          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Algorithms</div></div>
+          <div class="stat"><div class="stat-num" id="stat-third-num">0</div><div class="stat-label" id="stat-third-label">Algorithms</div></div>
         </div>
       </div>
 
@@ -1040,10 +1197,27 @@
         <button class="mystery-skip-btn" id="btn-mystery-skip">Or discover a random song →</button>
       </div>
 
-      <!-- LOADING -->
+      <!-- LOADING & COUNTRY ROULETTE -->
       <div id="loading-screen">
-        <div class="loader-ring"></div>
-        <p class="loader-text" id="loader-text">Searching the void...</p>
+        <div class="loader-default" id="loader-default">
+          <div class="loader-ring"></div>
+          <p class="loader-text" id="loader-text">Searching the void...</p>
+        </div>
+
+        <div id="roulette-stage" aria-live="polite">
+          <p class="roulette-eyebrow">GLOBAL PASSPORT</p>
+          <h2 class="roulette-heading">Spinning a globe of<br/><em>unknown songs</em></h2>
+          <div class="roulette-card" id="roulette-card">
+            <div class="roulette-status" id="roulette-status">🎲 SPINNING GLOBAL CATALOG...</div>
+            <div class="roulette-window">
+              <div class="roulette-slot" id="roulette-slot">
+                <span class="roulette-flag" id="roulette-flag">🌍</span>
+                <span class="roulette-country" id="roulette-country">World</span>
+              </div>
+            </div>
+          </div>
+          <p class="roulette-sub" id="roulette-sub">Tuning into a random corner of the world...</p>
+        </div>
       </div>
 
       <!-- ERROR -->
@@ -1120,11 +1294,16 @@
         <div class="discover-again">
           <button class="btn-discover-again" id="btn-discover-again" title="Jump to a brand new surprise (→)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-            Discover Another
+            <span id="btn-discover-again-label">Discover Another</span>
           </button>
           <button class="btn-card-export" id="btn-save-card" title="Download shareable Story Card">
             📸 Card
           </button>
+        </div>
+        <div class="passport-strip" id="passport-strip">
+          <span>🛂 Global Passport:</span>
+          <span class="passport-count" id="passport-count">0 / 24</span>
+          <span class="passport-flags" id="passport-flags"></span>
         </div>
         <p class="explore-count">You've explored <span id="explore-count">0</span> songs</p>
         <p class="kbd-hint">Space: Play/Pause · D: Dig Deeper · →: New Surprise · L: Like · S: Share</p>
@@ -1226,6 +1405,10 @@
   let likedSongs = JSON.parse(localStorage.getItem('pv_liked') || '[]');
   let playedIds = JSON.parse(sessionStorage.getItem('pv_played') || '[]');
   let recentArtists = JSON.parse(sessionStorage.getItem('pv_artists') || '[]');
+  let passportCountries = JSON.parse(sessionStorage.getItem('pv_passport') || '[]');
+  let rouletteSpinCount = parseInt(sessionStorage.getItem('pv_roulette_spins') || '0', 10);
+  let rouletteRunToken = 0;
+  let audioUnlocked = false;
   let recentSeeds = [];
   let sessionSongCount = 0;
   let lastPlayedCountry = null;
@@ -1298,12 +1481,12 @@
   const countryData = {
     tr: {
       label: '🇹🇷 Turkish',
-      hookSeeds: ['türkçe pop', 'türkçe pop 2024', 'türkçe pop 2025', 'türkçe rock', 'türkçe alternatif', 'türkçe akustik', 'istanbul', 'aşk', 'gece', 'hayat'],
+      hookSeeds: ['türkçe pop', 'türkçe rock', 'türkçe alternatif', 'türkçe akustik', 'istanbul', 'aşk', 'gece', 'hayat'],
       deepSeeds: ['yalnız', 'rüya', 'mevsim', 'yürek', 'sevda', 'deniz', 'yağmur', 'rüzgar', 'sessiz', 'karanlık', 'sabah', 'gölge', 'anılar', 'sonbahar', 'uzak', 'boşluk'],
-      chillSeeds: ['türkçe akustik', 'slow türkçe', 'türkçe indie slow', 'akustik gitar türkçe', 'hüzünlü türkçe', 'türkçe piyano', 'gece sakin türkçe', 'türkçe akustik pop'],
-      partySeeds: ['türkçe rap', 'türkçe rap 2024', 'türkçe rap 2025', 'türkçe hip hop', 'türkçe trap', 'türkçe club remix', 'türkçe deep house', 'türkçe dans', 'dj remix türkçe', 'elektronik pop türkçe', 'türkçe pop remix', 'istanbul club'],
-      indieSeeds: ['türkçe indie', 'türkçe alternatif rock', 'anadolu rock', 'bağımsız türkçe', 'türkçe shoegaze', 'türkçe psychedelic', 'alternatif türkçe'],
-      lofiSeeds: ['turkish lofi', 'istanbul lofi', 'saz lofi', 'chill beats', 'instrumental turkish'],
+      chillSeeds: ['türkçe akustik', 'türkçe indie slow', 'hüzünlü türkçe', 'türkçe piyano', 'gece sakin türkçe', 'türkçe akustik pop', 'türkçe slow pop'],
+      partySeeds: ['türkçe rap', 'türkçe trap', 'türkçe hip hop', 'türkçe dans', 'türkçe pop remix', 'türkçe remix', 'türkçe hareketli', 'türkçe arabesk rap', 'türkçe pop'],
+      indieSeeds: ['türkçe indie', 'türkçe alternatif rock', 'anadolu rock', 'bağımsız türkçe', 'türkçe psychedelic', 'türkçe alternatif'],
+      lofiSeeds: ['turkish lofi', 'istanbul lofi', 'saz lofi', 'türkçe enstrümantal', 'instrumental turkish'],
     },
     us: {
       label: '🇺🇸 English',
@@ -1404,9 +1587,144 @@
       indieSeeds: ['russian post punk', 'russian indie', 'sovietwave', 'russian alternative'],
       lofiSeeds: ['russian lofi', 'coldwave chill', 'lofi beats'],
     },
+    gb: {
+      label: '🇬🇧 United Kingdom',
+      hookSeeds: ['uk indie', 'britpop', 'london', 'midnight uk', 'uk alternative', 'manchester indie'],
+      deepSeeds: ['rain london', 'fog', 'thames', 'echo uk', 'velvet uk', 'shoegaze uk', 'post punk uk'],
+      chillSeeds: ['british acoustic', 'uk folk indie', 'slow britpop', 'acoustic london'],
+      partySeeds: ['uk garage', 'drum and bass uk', 'uk house', 'grime club', 'london rave'],
+      indieSeeds: ['british indie rock', 'uk shoegaze', 'uk post punk', 'brighton indie'],
+      lofiSeeds: ['london lofi', 'uk chillhop', 'rainy uk beats'],
+    },
+    ng: {
+      label: '🇳🇬 Nigeria',
+      hookSeeds: ['afrobeats', 'naija', 'lagos', 'afropop', 'alte', 'highlife'],
+      deepSeeds: ['lagos nights', 'yoruba', 'naija vibes', 'afrofusion', 'igbo highlife', 'afrosoul'],
+      chillSeeds: ['afro soul', 'alte chill', 'lagos acoustic', 'soft afrobeats'],
+      partySeeds: ['afrobeats party', 'naija dance', 'lagos club', 'afro dancehall', 'amapiano naija'],
+      indieSeeds: ['alte nigeria', 'african indie', 'afro alternative', 'lagos indie'],
+      lofiSeeds: ['afro lofi', 'lagos lofi', 'afrobeats chill beats'],
+    },
+    ar: {
+      label: '🇦🇷 Argentina',
+      hookSeeds: ['rock nacional', 'buenos aires', 'folklore argentino', 'tango argentino', 'cumbia villera', 'chacarera'],
+      deepSeeds: ['lluvia buenos aires', 'zamba argentina', 'indie argentino', 'milonga', 'rioplatense', 'corazón'],
+      chillSeeds: ['acústico argentino', 'balada argentina', 'tango acústico', 'zamba acústica'],
+      partySeeds: ['cumbia argentina', 'cuarteto cordobés', 'cachengue', 'trap argentino', 'rket'],
+      indieSeeds: ['indie argentino', 'rock alternativo argentina', 'dream pop argentina', 'platense indie'],
+      lofiSeeds: ['buenos aires lofi', 'tango lofi', 'latin chillhop'],
+    },
+    se: {
+      label: '🇸🇪 Sweden',
+      hookSeeds: ['svenska låtar', 'kärlek', 'sommar', 'stockholm', 'natt', 'hjärta'],
+      deepSeeds: ['regn', 'stjärna', 'skugga', 'dröm', 'tystnad', 'hav', 'vinter', 'ensam'],
+      chillSeeds: ['svensk visa', 'akustisk svenska', 'nordic folk', 'stockholm acoustic'],
+      partySeeds: ['svensk hiphop', 'svensk klubb', 'scandi dance', 'stockholm club', 'nordic edm'],
+      indieSeeds: ['svensk indie', 'göteborg indie', 'nordic indie', 'svensk alternativ'],
+      lofiSeeds: ['nordic lofi', 'stockholm lofi', 'scandi chill beats'],
+    },
+    gr: {
+      label: '🇬🇷 Greece',
+      hookSeeds: ['λαϊκά', 'έντεχνο', 'αθήνα', 'αγάπη', 'νύχτα', 'καρδιά', 'ρεμπέτικο'],
+      deepSeeds: ['θάλασσα', 'βροχή', 'όνειρο', 'φως', 'ρεμπέτικο', 'μοναξιά', 'φεγγάρι', 'άνεμος'],
+      chillSeeds: ['έντεχνο ακουστικό', 'ελληνικές μπαλάντες', 'ακουστικό ελληνικό', 'μπουζούκι'],
+      partySeeds: ['ελληνικά κλαμπ', 'τσιφτετέλι', 'ελληνικό χιπ χοπ', 'ελληνικά καλοκαιρινά', 'νησιώτικα'],
+      indieSeeds: ['ελληνικό ροκ', 'ελληνικό indie', 'έντεχνο ροκ', 'ελληνική εναλλακτική'],
+      lofiSeeds: ['ελληνικό ορχηστρικό', 'athens lofi', 'mediterranean chill'],
+    },
+    eg: {
+      label: '🇪🇬 Egypt',
+      hookSeeds: ['أغاني مصرية', 'القاهرة', 'طرب', 'مصر', 'حبيبي', 'شعبي'],
+      deepSeeds: ['ليل', 'حلم', 'بحر', 'عود', 'شوق', 'قمر', 'حنين', 'موسيقى شرقية'],
+      chillSeeds: ['عود هادئ', 'طرب أصيل', 'موسيقى عربية هادئة', 'أغاني هادئة'],
+      partySeeds: ['مهرجانات', 'مهرجان شعبي', 'أغاني رقص مصري', 'شعبي مصري', 'مهرجانات مصرية'],
+      indieSeeds: ['أندرجراوند مصري', 'روك عربي', 'أغاني مستقلة', 'موسيقى بديلة عربية'],
+      lofiSeeds: ['عود لوفي', 'موسيقى شرقية هادئة', 'arabic lofi'],
+    },
+    za: {
+      label: '🇿🇦 South Africa',
+      hookSeeds: ['amapiano', 'gqom', 'maskandi', 'kwaito', 'afrikaans', 'johannesburg'],
+      deepSeeds: ['maskandi music', 'south african jazz', 'afro soul mzansi', 'mzansi', 'ubuntu', 'zulu music'],
+      chillSeeds: ['private school amapiano', 'mzansi acoustic', 'afro soul slow', 'cape town chill'],
+      partySeeds: ['amapiano dance', 'gqom party', 'mzansi house', 'joburg club', 'afrotech sa'],
+      indieSeeds: ['afrikaans indie', 'cape town indie', 'south african indie', 'mzansi alternative'],
+      lofiSeeds: ['cape town lofi', 'afro chillhop', 'sa lofi beats'],
+    },
+    id: {
+      label: '🇮🇩 Indonesia',
+      hookSeeds: ['lagu indonesia', 'cinta', 'rindu', 'jakarta', 'senja', 'malam'],
+      deepSeeds: ['hujan', 'mimpi', 'langit', 'waktu', 'sunyi', 'laut', 'kenangan', 'hati'],
+      chillSeeds: ['akustik indonesia', 'indie senja', 'lagu santai indonesia', 'folk indonesia'],
+      partySeeds: ['dangdut koplo', 'funkot', 'koplo remix', 'jakarta club', 'musik dansa indonesia'],
+      indieSeeds: ['indie indonesia', 'bandung indie', 'jakarta indie', 'rock alternatif indonesia'],
+      lofiSeeds: ['jakarta lofi', 'indo lofi beats', 'senja chillhop'],
+    },
+    pt: {
+      label: '🇵🇹 Portugal',
+      hookSeeds: ['fado', 'lisboa', 'saudade', 'música portuguesa', 'canção', 'noite'],
+      deepSeeds: ['fado lisboa', 'mar', 'chuva', 'silêncio', 'vento', 'alma', 'porto', 'guitarra portuguesa'],
+      chillSeeds: ['fado acústico', 'guitarra portuguesa', 'música calma portuguesa', 'balada portuguesa'],
+      partySeeds: ['kuduro', 'batida lisboa', 'kizomba lisboa', 'funaná', 'lisboa club'],
+      indieSeeds: ['indie português', 'rock português', 'nova música portuguesa', 'porto indie'],
+      lofiSeeds: ['lisboa lofi', 'fado lofi', 'portugal chill beats'],
+    },
+    pl: {
+      label: '🇵🇱 Poland',
+      hookSeeds: ['polska muzyka', 'warszawa', 'miłość', 'noc', 'lato', 'serce'],
+      deepSeeds: ['deszcz', 'cisza', 'cień', 'sen', 'morze', 'wiatr', 'droga', 'tęsknota'],
+      chillSeeds: ['polski akustyczny', 'spokojna muzyka polska', 'ballada polska', 'poezja śpiewana'],
+      partySeeds: ['polski hip hop', 'polski rap', 'klubowa polska', 'disco polo', 'warsaw techno'],
+      indieSeeds: ['polski indie', 'polski rock alternatywny', 'zimna fala', 'polska alternatywa'],
+      lofiSeeds: ['warsaw lofi', 'polish chillhop', 'lofi polska'],
+    },
+    th: {
+      label: '🇹🇭 Thailand',
+      hookSeeds: ['เพลงไทย', 'ลูกทุ่ง', 'สตริง', 'ความรัก', 'กรุงเทพ', 'คิดถึง'],
+      deepSeeds: ['ฝน', 'คืน', 'ฝัน', 'ทะเล', 'หัวใจ', 'สายลม', 'ดาว', 'หมอลำ'],
+      chillSeeds: ['เพลงไทยอะคูสติก', 'ฟังสบาย', 'เพลงช้า', 'อคูสติกไทย'],
+      partySeeds: ['เพลงแดนซ์ไทย', 'ลูกทุ่งมันส์ๆ', 'ฮิปฮอปไทย', 'หมอลำซิ่ง', 'แร็พไทย'],
+      indieSeeds: ['เพลงอินดี้ไทย', 'อินดี้ไทย', 'อัลเทอร์เนทีฟไทย', 'เพลงนอกกระแส'],
+      lofiSeeds: ['bangkok lofi', 'thai lofi beats', 'ดนตรีบรรเลงไทย'],
+    },
+    nl: {
+      label: '🇳🇱 Netherlands',
+      hookSeeds: ['nederlandstalig', 'nederpop', 'liefde', 'amsterdam', 'nacht', 'zomer'],
+      deepSeeds: ['regen', 'stilte', 'schaduw', 'droom', 'zee', 'wind', 'verlangen', 'kleinkunst'],
+      chillSeeds: ['nederlandse akoestisch', 'kleinkunst', 'rustige nederlandse muziek', 'luisterlied'],
+      partySeeds: ['nederhop', 'amsterdam house', 'dutch techno', 'nederlandse rap', 'nederlandse feest'],
+      indieSeeds: ['nederlandse indie', 'nederlandse rock', 'amsterdam indie', 'dutch indie'],
+      lofiSeeds: ['amsterdam lofi', 'dutch chillhop', 'canal lofi beats'],
+    },
   };
 
-  const globalCountries = ['in', 'ru', 'ar', 'id', 'th', 'vn', 'nl', 'se', 'pl', 'ng', 'eg', 'za', 'cn', 'gr', 'hu', 'jp', 'kr', 'br'];
+  const COUNTRY_META = {
+    jp: { flag: '🇯🇵', name: 'Japan' },
+    br: { flag: '🇧🇷', name: 'Brazil' },
+    kr: { flag: '🇰🇷', name: 'South Korea' },
+    es: { flag: '🇪🇸', name: 'Spain' },
+    fr: { flag: '🇫🇷', name: 'France' },
+    de: { flag: '🇩🇪', name: 'Germany' },
+    it: { flag: '🇮🇹', name: 'Italy' },
+    mx: { flag: '🇲🇽', name: 'Mexico' },
+    tr: { flag: '🇹🇷', name: 'Turkey' },
+    in: { flag: '🇮🇳', name: 'India' },
+    ru: { flag: '🇷🇺', name: 'Russia' },
+    us: { flag: '🇺🇸', name: 'United States' },
+    gb: { flag: '🇬🇧', name: 'United Kingdom' },
+    ng: { flag: '🇳🇬', name: 'Nigeria' },
+    ar: { flag: '🇦🇷', name: 'Argentina' },
+    se: { flag: '🇸🇪', name: 'Sweden' },
+    gr: { flag: '🇬🇷', name: 'Greece' },
+    eg: { flag: '🇪🇬', name: 'Egypt' },
+    za: { flag: '🇿🇦', name: 'South Africa' },
+    id: { flag: '🇮🇩', name: 'Indonesia' },
+    pt: { flag: '🇵🇹', name: 'Portugal' },
+    pl: { flag: '🇵🇱', name: 'Poland' },
+    th: { flag: '🇹🇭', name: 'Thailand' },
+    nl: { flag: '🇳🇱', name: 'Netherlands' },
+  };
+
+  const globalCountries = Object.keys(COUNTRY_META);
   const globalMoodSeeds = {
     all:   ['flamenco', 'bossa nova', 'afrobeat', 'cumbia', 'qawwali', 'celtic', 'nordic folk', 'balkan', 'tango', 'fado', 'highlife', 'anatolian', 'world fusion', 'ethnic folk'],
     chill: ['ambient world', 'acoustic folk', 'kora music', 'oud solo', 'bossa nova chill', 'nordic ambient', 'fado acoustic', 'sufi acoustic'],
@@ -1414,6 +1732,66 @@
     indie: ['world indie', 'anatolian rock', 'desert blues', 'tuareg rock', 'japanese indie', 'latin alternative', 'nordic indie'],
     lofi:  ['world lofi', 'asian lofi', 'middle east lofi', 'chillhop', 'instrumental acoustic beats'],
   };
+
+  function getCountryMeta(code) {
+    return COUNTRY_META[(code || '').toLowerCase()] || { flag: '🌍', name: 'Global' };
+  }
+
+  function renderPassport() {
+    const strip = document.getElementById('passport-strip');
+    const countEl = document.getElementById('passport-count');
+    const flagsEl = document.getElementById('passport-flags');
+    if (!strip || !countEl || !flagsEl) return;
+
+    const showPassport = currentMode === 'global' && passportCountries.length > 0;
+    strip.classList.toggle('visible', showPassport);
+    if (!showPassport) return;
+
+    countEl.textContent = `${passportCountries.length} / ${globalCountries.length}`;
+    const recentFlags = passportCountries.slice(-8).map(c => getCountryMeta(c).flag).join('');
+    flagsEl.textContent = recentFlags;
+  }
+
+  function syncModeUI() {
+    const isRoulette = currentMode === 'global';
+    const eyebrow = document.getElementById('idle-eyebrow');
+    const title = document.getElementById('idle-title');
+    const sub = document.getElementById('idle-sub');
+    const startLabel = document.getElementById('btn-start-label');
+    const statNum = document.getElementById('stat-third-num');
+    const statLabel = document.getElementById('stat-third-label');
+    const againBtn = document.getElementById('btn-discover-again');
+    const againLabel = document.getElementById('btn-discover-again-label');
+
+    if (eyebrow) {
+      eyebrow.textContent = isRoulette ? 'GLOBAL PASSPORT' : 'Hidden gems. Unknown artists.';
+      eyebrow.classList.toggle('roulette-eyebrow', isRoulette);
+    }
+    if (title) {
+      title.innerHTML = isRoulette
+        ? 'Spin a globe of<br/><em>unknown songs.</em>'
+        : 'Hear what<br/>the world <em>missed.</em>';
+    }
+    if (sub) {
+      sub.textContent = isRoulette
+        ? `Spin ${globalCountries.length} countries for 30-second previews of songs almost nobody has heard. Unlock the globe one spin at a time.`
+        : '30-second previews of songs almost nobody has played. Start familiar, then dig deeper into the void.';
+    }
+    if (startLabel) {
+      startLabel.textContent = isRoulette ? 'Spin the Globe' : 'Discover a Song';
+    }
+    if (statNum && statLabel) {
+      statNum.textContent = isRoulette ? String(globalCountries.length) : '0';
+      statLabel.textContent = isRoulette ? 'Countries' : 'Algorithms';
+    }
+    if (againBtn) {
+      againBtn.classList.toggle('roulette-cta', isRoulette);
+    }
+    if (againLabel) {
+      againLabel.textContent = isRoulette ? 'Spin Again' : 'Discover Another';
+    }
+    renderPassport();
+  }
 
   const DEPTH_META = [
     { name: 'Surface',   badgeClass: 'badge-known',  badgeText: '✨ Familiar Pick' },
@@ -1452,9 +1830,15 @@
       document.getElementById('mode-global').classList.add('active-amber');
     }
 
+    syncModeUI();
+
     if (fromUser) {
+      rouletteRunToken++;
       currentDepth = 1;
       depthContext = null;
+      if (screens.loading && screens.loading.classList.contains('visible')) {
+        show(currentTrack ? 'player' : 'idle');
+      }
       trackEvent('mode_change', { mode, mood: currentMood });
     }
   }
@@ -1564,13 +1948,16 @@
   function pickSeedFor(country, mood, depth, isHook, forcedGenre) {
     const cData = countryData[country];
 
-    // When Digging Deeper with a known genre from current track, blend genre with fresh deep seed
+    // When Digging Deeper with a known genre from current track, keep non-English countries in native deep seeds
     if (depth >= 2 && forcedGenre && mood === 'all') {
       const deepWords = cData ? cData.deepSeeds : ['night', 'echo', 'dream', 'rain', 'shadow', 'drift'];
       const w = pickUnusedSeed(deepWords);
       const cleanGenre = forcedGenre.replace(/\/.*/, '').trim();
       if (country === 'tr') {
-        return depth >= 3 ? `türkçe ${w}` : `${cleanGenre} ${w}`;
+        return depth >= 3 ? `türkçe ${w}` : `${w}`;
+      }
+      if (country !== 'us' && country !== 'gb' && cData) {
+        return w;
       }
       return depth >= 3 ? `${cleanGenre} ${w}` : `${cleanGenre}`;
     }
@@ -1660,9 +2047,13 @@
 
   const searchPoolCache = new Map();
 
-  function pickFallbackFromCache(depth, isHook, preferredCountry) {
-    const entries = [...searchPoolCache.values()];
-    entries.sort((a, b) => (a.meta.country === preferredCountry ? -1 : b.meta.country === preferredCountry ? 1 : 0));
+  function pickFallbackFromCache(depth, isHook, preferredCountry, strictCountry = false) {
+    let entries = [...searchPoolCache.values()];
+    if (strictCountry && preferredCountry) {
+      entries = entries.filter(e => e.meta && e.meta.country === preferredCountry);
+    } else {
+      entries.sort((a, b) => (a.meta.country === preferredCountry ? -1 : b.meta.country === preferredCountry ? 1 : 0));
+    }
     for (const entry of entries) {
       const fresh = entry.candidates.filter(t => !playedIds.includes(String(t.trackId)) && !recentArtists.includes(normalizeArtistKey(t.artistName)));
       if (fresh.length > 0) {
@@ -1699,7 +2090,7 @@
     const mood = keepContext && depthContext ? depthContext.mood : currentMood;
 
     if (keepContext && depthContext) {
-      country = depthContext.country;
+      country = currentMode === 'local' ? (localCountry || detectedCountry || 'us') : depthContext.country;
       forcedGenre = depthContext.genre;
       isExotic = !!depthContext.isExotic;
       langFamily = depthContext.langFamily || 'other';
@@ -1722,24 +2113,26 @@
       langFamily = picked.langFamily;
     }
 
-    // Fast path for Dig Deeper: only reuse cache if it has >= 6 DIFFERENT unseen artists (never repeat same artist!)
-    // On Depth 2 right after a Depth 1 hook, always fetch a fresh deep/genre seed so we break out of hook pools.
-    if (keepContext && depth >= 3 && depthContext && depthContext.poolKey && searchPoolCache.has(depthContext.poolKey)) {
+    // Fast path for Dig Deeper: only reuse cache on odd depths (3, 5, 7, 9) when matching target country
+    // and having >= 6 unseen artists. Even depths (2, 4, 6, 8) always pull a fresh local seed.
+    if (keepContext && depth >= 3 && depth % 2 === 1 && depthContext && depthContext.poolKey && searchPoolCache.has(depthContext.poolKey)) {
       const cached = searchPoolCache.get(depthContext.poolKey);
-      const freshDiverse = diversifyByArtist(
-        cached.candidates.filter(t => !playedIds.includes(String(t.trackId))),
-        true
-      );
-      if (freshDiverse.length >= 6) {
-        const item = pickByDepth(freshDiverse, depth, false);
-        rememberTrack(item);
-        const track = normalizeItunesItem(item, { country, langFamily, isHook: false, isExotic, depth });
-        return { track, depth, mood, poolKey: depthContext.poolKey };
+      if (cached.meta && cached.meta.country === country) {
+        const freshDiverse = diversifyByArtist(
+          cached.candidates.filter(t => !playedIds.includes(String(t.trackId))),
+          true
+        );
+        if (freshDiverse.length >= 6) {
+          const item = pickByDepth(freshDiverse, depth, false);
+          rememberTrack(item);
+          const track = normalizeItunesItem(item, { country, langFamily, isHook: false, isExotic, depth });
+          return { track, depth, mood, poolKey: depthContext.poolKey };
+        }
       }
     }
 
-    const seed = pickSeedFor(country, mood, depth, isHook, forcedGenre);
-    const cacheKey = `${country}|${seed.toLowerCase()}`;
+    let seed = pickSeedFor(country, mood, depth, isHook, forcedGenre);
+    let cacheKey = `${country}|${seed.toLowerCase()}`;
     const limit = 160;
 
     let candidates = null;
@@ -1748,13 +2141,19 @@
     } else {
       let d;
       try {
-        const proxyUrl = `/api/search?term=${encodeURIComponent(seed)}&country=${country}&mode=${currentMode}&limit=${limit}`;
-        const r = await fetch(proxyUrl);
+        let r = await fetch(`/api/search?term=${encodeURIComponent(seed)}&country=${country}&mode=${currentMode}&limit=${limit}`);
+        if (r.status === 403 || r.status === 429) {
+          await sleepMs(300);
+          seed = pickSeedFor(country, mood, depth, isHook, forcedGenre);
+          cacheKey = `${country}|${seed.toLowerCase()}`;
+          r = await fetch(`/api/search?term=${encodeURIComponent(seed)}&country=${country}&mode=${currentMode}&limit=${limit}`);
+        }
         if (!r.ok) throw new Error('Search failed: ' + r.status);
         d = await r.json();
       } catch (e) {
-        // Graceful fallback to cached pool if iTunes temporarily rate-limits
-        const fb = pickFallbackFromCache(depth, isHook, country);
+        // Graceful fallback to cached pool if iTunes temporarily rate-limits (strictly same country in Local / Dig Deeper)
+        const strict = currentMode === 'local' || keepContext;
+        const fb = pickFallbackFromCache(depth, isHook, country, strict);
         if (fb) {
           rememberTrack(fb.item);
           const track = normalizeItunesItem(fb.item, { ...fb.meta, depth });
@@ -1839,6 +2238,117 @@
     document.querySelectorAll('.bar').forEach(b => b.style.background = color);
   }
 
+  // ── LOADING MODE TOGGLE (DEFAULT SPINNER VS COUNTRY ROULETTE) ──
+  function setLoadingMode(useRoulette) {
+    const defEl = document.getElementById('loader-default');
+    const rouEl = document.getElementById('roulette-stage');
+    if (defEl) defEl.style.display = useRoulette ? 'none' : 'flex';
+    if (rouEl) rouEl.classList.toggle('active', !!useRoulette);
+  }
+
+  // Tiny silent WAV used to unlock HTMLAudioElement synchronously inside iOS Safari tap gestures
+  const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  function unlockAudioForMobile() {
+    if (audioUnlocked) return;
+    try {
+      audio.muted = true;
+      audio.src = SILENT_WAV_DATA_URI;
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          audio.pause();
+          audio.muted = false;
+          audioUnlocked = true;
+        }).catch(() => {
+          audio.muted = false;
+        });
+      } else {
+        audio.pause();
+        audio.muted = false;
+        audioUnlocked = true;
+      }
+    } catch (e) {
+      audio.muted = false;
+    }
+  }
+
+  function updateRouletteSlot(code, animClass) {
+    const meta = getCountryMeta(code);
+    const slot = document.getElementById('roulette-slot');
+    const flagEl = document.getElementById('roulette-flag');
+    const nameEl = document.getElementById('roulette-country');
+    if (flagEl) flagEl.textContent = meta.flag;
+    if (nameEl) nameEl.textContent = meta.name;
+    if (slot) {
+      slot.classList.remove('tick', 'lock');
+      void slot.offsetWidth;
+      if (animClass) slot.classList.add(animClass);
+    }
+  }
+
+  function sleepMs(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  // Runs a ~1.15s decelerating country slot animation in parallel with track fetching,
+  // then locks deterministically onto the fetched track's exact country.
+  async function runCountryRoulette(fetchPromise, runToken) {
+    const cardEl = document.getElementById('roulette-card');
+    const statusEl = document.getElementById('roulette-status');
+    const subEl = document.getElementById('roulette-sub');
+
+    if (cardEl) cardEl.classList.remove('locked');
+    if (statusEl) statusEl.textContent = '🎲 SPINNING GLOBAL CATALOG...';
+    if (subEl) subEl.textContent = 'Tuning into a random corner of the world...';
+
+    let fetchDone = false;
+    let fetchResult = null;
+    let fetchError = null;
+
+    fetchPromise.then(
+      res => { fetchResult = res; fetchDone = true; },
+      err => { fetchError = err; fetchDone = true; }
+    );
+
+    // Shuffle countries for crisp visual variety during the spin
+    const shuffled = [...globalCountries].sort(() => Math.random() - 0.5);
+    const schedule = [55, 55, 65, 70, 80, 95, 110, 130, 155, 185];
+    let stepIdx = 0;
+
+    for (const delay of schedule) {
+      if (runToken !== rouletteRunToken) return null;
+      const code = shuffled[stepIdx % shuffled.length];
+      updateRouletteSlot(code, 'tick');
+      stepIdx++;
+      await sleepMs(delay);
+    }
+
+    // If iTunes API is slightly slower on mobile networks, keep ticking smoothly until ready
+    while (!fetchDone) {
+      if (runToken !== rouletteRunToken) return null;
+      const code = shuffled[stepIdx % shuffled.length];
+      updateRouletteSlot(code, 'tick');
+      stepIdx++;
+      await sleepMs(160);
+    }
+
+    if (runToken !== rouletteRunToken) return null;
+    if (fetchError) throw fetchError;
+
+    // Deterministic lock-in onto the winning track's country!
+    const landedCode = fetchResult.track.country || 'jp';
+    const landedMeta = getCountryMeta(landedCode);
+    updateRouletteSlot(landedCode, 'lock');
+    if (cardEl) cardEl.classList.add('locked');
+    if (statusEl) statusEl.textContent = '✓ LOCKED IN';
+    if (subEl) subEl.textContent = `Playing a hidden gem from ${landedMeta.name}...`;
+
+    await sleepMs(260);
+    if (runToken !== rouletteRunToken) return null;
+
+    return fetchResult;
+  }
+
   // ── DISCOVER (NEW SURPRISE — RESETS DEPTH TO 1) ──
   async function discover() {
     cancelAutoNext();
@@ -1846,22 +2356,43 @@
     currentDepth = 1;
     depthContext = null;
 
-    document.getElementById('loader-text').textContent = 'Searching the void...';
+    const useRoulette = currentMode === 'global';
+    const runToken = ++rouletteRunToken;
+
+    if (useRoulette) {
+      // Pause any current track and unlock audio synchronously inside tap gesture for iOS Safari
+      if (!audio.paused) audio.pause();
+      syncPlayPauseUI(false);
+      unlockAudioForMobile();
+      setLoadingMode(true);
+    } else {
+      document.getElementById('loader-text').textContent = 'Searching the void...';
+      setLoadingMode(false);
+      stopAudio();
+    }
     show('loading');
-    stopAudio();
 
     try {
-      let result;
+      let fetchPromise;
       if (prefetchedTrack && prefetchKey === getConfigKey() && prefetchedTrack.depth === 1) {
-        result = prefetchedTrack;
+        const ready = prefetchedTrack;
         invalidatePrefetch();
+        fetchPromise = Promise.resolve(ready);
       } else {
-        result = await fetchTrack({ depth: 1, keepContext: false });
+        fetchPromise = fetchTrack({ depth: 1, keepContext: false });
       }
+
+      const result = useRoulette
+        ? await runCountryRoulette(fetchPromise, runToken)
+        : await fetchPromise;
+
+      if (!result || runToken !== rouletteRunToken) return;
+
       result.track.poolKey = result.poolKey || '';
-      presentTrack(result.track, result.mood, 'discover');
+      presentTrack(result.track, result.mood, useRoulette ? 'roulette_spin' : 'discover');
       setTimeout(() => prefetchNext(), 3500);
     } catch (e) {
+      if (runToken !== rouletteRunToken) return;
       showError(e.message || 'Something went wrong. Try again.', false);
     }
   }
@@ -1870,25 +2401,31 @@
   async function digDeeper() {
     cancelAutoNext();
     clearMysteryUrl();
+    rouletteRunToken++;
 
     if (!currentTrack) {
       return discover();
     }
 
     if (!depthContext) {
+      const targetCountry = currentMode === 'local'
+        ? (localCountry || detectedCountry || 'us')
+        : (currentTrack.country || detectedCountry || 'us');
+      const sameCountry = currentTrack.country === targetCountry;
       depthContext = {
-        genre: currentTrack.genre,
-        country: currentTrack.country || detectedCountry || 'us',
-        langFamily: currentTrack.langFamily || 'other',
+        genre: sameCountry ? currentTrack.genre : null,
+        country: targetCountry,
+        langFamily: currentMode === 'local' ? 'home' : (currentTrack.langFamily || 'other'),
         mood: currentMood,
-        isExotic: currentTrack.isExotic,
-        poolKey: currentTrack.poolKey || '',
+        isExotic: currentMode === 'local' ? false : currentTrack.isExotic,
+        poolKey: sameCountry ? (currentTrack.poolKey || '') : '',
       };
     }
 
     currentDepth = Math.min(currentDepth + 1, 9);
     const depthLabel = DEPTH_META[Math.min(currentDepth - 1, DEPTH_META.length - 1)].name;
     document.getElementById('loader-text').textContent = `Digging to Depth ${currentDepth} (${depthLabel})...`;
+    setLoadingMode(false);
     show('loading');
     stopAudio();
 
@@ -1913,7 +2450,9 @@
   async function revealMysteryTrack() {
     if (!pendingMysteryId) return discover();
     cancelAutoNext();
+    rouletteRunToken++;
     document.getElementById('loader-text').textContent = 'Revealing mystery track...';
+    setLoadingMode(false);
     show('loading');
     stopAudio();
 
@@ -1950,7 +2489,25 @@
     }
     sessionSongCount++;
 
+    if (sourceEvent === 'roulette_spin' && track.country) {
+      rouletteSpinCount++;
+      sessionStorage.setItem('pv_roulette_spins', String(rouletteSpinCount));
+      if (!passportCountries.includes(track.country)) {
+        passportCountries.push(track.country);
+        sessionStorage.setItem('pv_passport', JSON.stringify(passportCountries));
+      }
+      const cMeta = getCountryMeta(track.country);
+      trackEvent('roulette_spin', {
+        country: track.country,
+        country_name: cMeta.name,
+        mood: mood || currentMood,
+        spin_count: rouletteSpinCount,
+        countries_unlocked: passportCountries.length,
+      });
+    }
+
     renderPlayer(track, mood);
+    renderPassport();
     applyTheme(track, mood);
     playPreview(track.preview_url);
 
@@ -1991,18 +2548,22 @@
     const dots = document.querySelectorAll('#depth-dots .depth-dot');
     dots.forEach((dot, idx) => dot.classList.toggle('on', idx < Math.min(d, 4)));
 
-    // Popularity / context badge
+    // Popularity / context / country badge
     const badge = document.getElementById('pop-badge');
     badge.className = 'popularity-badge';
+    const cMeta = getCountryMeta(track.country);
     if (track.isMystery) {
       badge.classList.add('badge-mystery');
       badge.textContent = '🎁 Mystery Gift';
+    } else if (currentMode === 'global') {
+      badge.classList.add('badge-country');
+      badge.textContent = `${cMeta.flag} ${cMeta.name}`;
     } else if (mood === 'party' && d <= 2) {
       badge.classList.add('badge-party');
       badge.textContent = '🔥 Party Hit';
     } else if (track.isExotic && d <= 2) {
-      badge.classList.add('badge-exotic');
-      badge.textContent = '🌍 Global Find';
+      badge.classList.add('badge-country');
+      badge.textContent = `${cMeta.flag} ${cMeta.name}`;
     } else {
       badge.classList.add(meta.badgeClass);
       badge.textContent = meta.badgeText;
@@ -2069,13 +2630,16 @@
 
   function playPreview(url) {
     cancelAutoNext();
+    audio.muted = false;
     audio.src = url;
     audio.currentTime = 0;
     audio.load();
     syncPlayPauseUI(true);
     const playPromise = audio.play();
     if (playPromise !== undefined) {
-      playPromise.catch(() => syncPlayPauseUI(false));
+      playPromise.then(() => {
+        audioUnlocked = true;
+      }).catch(() => syncPlayPauseUI(false));
     }
 
     audio.ontimeupdate = () => {
@@ -2164,10 +2728,16 @@
     ctx.fillRect(0, 0, 1080, 1350);
 
     // Header
-    ctx.fillStyle = '#a78bfa';
+    const cMeta = getCountryMeta(currentTrack.country);
+    const isCountryCard = currentMode === 'global' || currentTrack.isExotic;
+    ctx.fillStyle = isCountryCard ? '#06d6a0' : '#a78bfa';
     ctx.font = '700 32px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('PLAYVOID · HIDDEN GEM DISCOVERY', 540, 110);
+    ctx.fillText(
+      isCountryCard ? `PLAYVOID · GLOBAL PASSPORT` : 'PLAYVOID · HIDDEN GEM DISCOVERY',
+      540,
+      110
+    );
 
     // Album cover box (attempt CORS load, fallback to stylish vinyl graphic)
     const artSize = 560;
@@ -2206,16 +2776,19 @@
       ctx.fillText('🎧', 540, artY + artSize / 2 + 40);
     }
 
-    // Depth pill
+    // Country / Depth pill
     const d = currentTrack.depth || 1;
     const meta = DEPTH_META[Math.min(d - 1, DEPTH_META.length - 1)];
+    const pillLabel = isCountryCard
+      ? `${cMeta.flag} ${cMeta.name.toUpperCase()} · DEPTH ${d}`
+      : `DEPTH ${d} · ${meta.name.toUpperCase()}`;
     ctx.fillStyle = 'rgba(6,214,160,0.18)';
     ctx.beginPath();
-    ctx.roundRect(330, 785, 420, 62, 31);
+    ctx.roundRect(240, 785, 600, 62, 31);
     ctx.fill();
     ctx.fillStyle = '#06d6a0';
     ctx.font = '600 28px sans-serif';
-    ctx.fillText(`DEPTH ${d} · ${meta.name.toUpperCase()}`, 540, 826);
+    ctx.fillText(pillLabel, 540, 826);
 
     // Track & Artist
     ctx.fillStyle = '#f0eeff';
@@ -2426,10 +2999,13 @@
 
     const params = new URLSearchParams(window.location.search);
     const paramMode = (params.get('mode') || '').trim().toLowerCase();
+    const paramRoulette = (params.get('roulette') || '').trim().toLowerCase();
     const paramMood = (params.get('mood') || '').trim().toLowerCase();
     const paramCountry = (params.get('country') || '').trim().toLowerCase();
 
-    if (['random', 'local', 'global'].includes(paramMode)) {
+    if (paramMode === 'roulette' || paramRoulette === '1' || paramRoulette === 'true') {
+      currentMode = 'global';
+    } else if (['random', 'local', 'global'].includes(paramMode)) {
       currentMode = paramMode;
     }
     if (['all', 'chill', 'party', 'indie', 'lofi'].includes(paramMood)) {
